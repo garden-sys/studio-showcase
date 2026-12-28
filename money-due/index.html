@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예시 2 · 돈 되는 마감 캘린더</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191f28;--muted:#596575;--line:#e9edf2;--blue:#3182f6;--deep:#1564d4;--gray:#f4f6f8;--safe:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--gray);color:var(--ink);font:15px/1.55 Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0}
+button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;transition:background .18s,transform .16s,color .18s}
+button:active,.card:has(.open:active){transform:scale(.977)}
+:focus-visible{outline:3px solid #155bc7;outline-offset:2px}
+svg{display:block;flex:none}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:560px;margin:auto;width:calc(100% - 36px)}
+[data-wide] .wrap{max-width:1080px}
+.row,.brand,.stats,.filters,.tags,.head,.foot,.check,.bar{display:flex;align-items:center}
+.row,.filters,.bar,.foot{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}
+header .row{height:70px}
+.brand{gap:9px;font-size:15px;font-weight:700;color:#6b7684}
+.word{font:1000 23px/1 Arial,sans-serif;letter-spacing:-1.3px;color:var(--ink);-webkit-text-stroke:.65px}
+.word span,h1 span{color:var(--deep)}
+.asof{display:flex;align-items:center;gap:7px;background:var(--gray);color:#475366;border-radius:30px;padding:7px 14px;font-size:13px;font-weight:600;letter-spacing:-.02em}
+.asof .ico{width:16px}
+.hero{background:linear-gradient(112deg,#fff 5%,#f4f9ff 51%,#e1eeff);overflow:hidden}
+.hero .wrap{position:relative;padding:42px 0 38px}
+.art{position:absolute;width:340px;right:1%;top:50%;transform:translateY(-50%);pointer-events:none}
+h1{font-size:clamp(30px,3.65vw,43px);letter-spacing:-.066em;line-height:1.28;font-weight:850}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.stats{margin-top:28px;gap:22px}
+.stats div{display:flex;align-items:center;gap:7px;color:#465365;font-size:14px;font-weight:600}
+.stats div+div:before{content:"";width:1px;background:#d5deeb;height:17px;margin-right:15px}
+.stats b{font:700 25px/1 "Barlow Condensed","JetBrains Mono",Arial,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.stats .hot,.stats .hot b{color:#ca2b3f}
+.stats .ico{color:var(--deep);width:18px}
+.hot .ico{color:#f04452}
+.note{display:flex;align-items:center;gap:8px;margin:20px 0 22px;padding:12px 16px;background:#e9eff7;border-radius:12px;color:#485a71;font-size:13px;font-weight:500}
+.note .ico{width:17px}
+.filters{gap:12px;margin-bottom:20px;flex-wrap:wrap}
+#chips{display:flex;gap:8px}
+#chips button,#only{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700;border-radius:30px}
+#chips button{padding:0 18px;background:#fff;color:#526071;box-shadow:inset 0 0 0 1px #e0e5eb}
+#chips [aria-pressed=true]{background:var(--ink);color:white;box-shadow:none}
+#chips b{font-size:13px;color:var(--muted)}
+#chips [aria-pressed=true] b{color:#c9d1dc}
+#only{color:#4f5a6c}
+#only b{color:var(--deep)}
+#only:after{content:"";width:38px;height:22px;background:radial-gradient(circle at 11px,white 8px,transparent 8.8px),#8290a1;border-radius:16px;margin-left:3px}
+#only[aria-checked=true]:after{background:radial-gradient(circle at 27px,white 8px,transparent 8.8px),var(--deep)}
+#grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:690px){[data-wide] #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1030px){[data-wide] #grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;position:relative;padding:22px 23px 19px;background:white;border-radius:22px;box-shadow:0 4px 14px #192f4909,0 1px 3px #192f4906;transition:transform .18s,box-shadow .18s}
+.open{position:absolute;inset:0;width:100%;border-radius:inherit}
+.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;color:#596575}
+.icon .ico{width:23px;height:23px}
+.save{color:#778494}
+.card .save{position:absolute;right:10px;top:13px}
+.save[aria-pressed=true]{color:var(--deep)}
+.save[aria-pressed=true] .ico{fill:var(--blue)}
+@media(hover:hover){
+.card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #182f4912}
+.icon:hover,#chips [aria-pressed=false]:hover{background:#e9f1fc;color:var(--deep)}
+}
+.red{--accent:#f04452;--tone:#c62539;--wash:#ffeff1}
+.amber{--accent:#ff8a00;--tone:#9a4500;--wash:#fff2de}
+.blue{--accent:#3182f6;--tone:#145ecb;--wash:#eaf3ff}
+.slate{--accent:#6b7684;--tone:#495667;--wash:#eef1f5}
+.green{--accent:#0fa47f;--tone:#00745a;--wash:#e2f8f1}
+.head{gap:12px;padding-right:33px}
+.day{display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--wash);color:var(--tone);border-radius:12px;padding:0 13px;height:46px;font:700 32px/1 "Barlow Condensed","JetBrains Mono","Arial Narrow",Arial,sans-serif;letter-spacing:-.04em}
+.green .day{font:800 21px/1 Pretendard,sans-serif;letter-spacing:-.06em}
+.date{color:var(--muted);font:600 14px/1.4 Arial,sans-serif;letter-spacing:0}
+.date small{display:block;font:500 12px/1.6 Pretendard,sans-serif;letter-spacing:-.03em}
+.tags{gap:10px;margin:20px 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.cat{padding:3px 9px;background:#edf4ff;color:#215eb9;border-radius:7px}
+.c1{background:#f2edff;color:#6944b8}
+.c2{background:#fff0e6;color:#a34718}
+.state{display:flex;gap:5px;align-items:center}
+.state:before{content:"";width:6px;height:6px;background:#0fa47f;border-radius:50%}
+.soon:before{background:#ff8a00}
+h2{font-size:20px;line-height:1.37;letter-spacing:-.055em;text-wrap:pretty}
+.desc{font-size:14px;color:var(--muted);margin:7px 0 19px}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;gap:6px}
+.foot b,.value{color:var(--deep);font-size:20px;letter-spacing:-.045em;line-height:1.35}
+.foot .ico{color:#778494;width:18px}
+footer{text-align:center;padding:38px 16px calc(38px + var(--safe));font-size:12px;color:var(--muted)}
+.empty{background:white;grid-column:1/-1;border-radius:20px;padding:46px 14px;text-align:center}
+.empty .ico{margin:0 auto 14px;color:var(--deep);width:32px;height:32px}
+.empty button{font-weight:700;color:var(--deep);margin-top:9px;padding:0 14px}
+@media(max-width:980px){
+.art{width:29%;right:0}
+h1 span{display:block}
+.hero .wrap{padding:28px 0}
+}
+@media(max-width:740px){
+header .row{height:60px}
+.brand{gap:6px;font-size:12px}
+.brand svg{width:27px}
+.word{font-size:18px;letter-spacing:-1px}
+.asof{gap:5px;font-size:11px;padding:6px 9px}
+.asof .ico{width:14px;height:16px}
+.hero .wrap{padding:24px 0 21px}
+h1{font-size:clamp(23px,7.1vw,32px)}
+.art{width:41%;max-width:180px;top:12px;right:0;transform:none}
+.sub{margin-top:17px;font-size:13px}
+.stats{justify-content:space-between;gap:0;margin-top:20px;max-width:380px}
+.stats div{font-size:13px;gap:5px}
+.stats b{font-size:22px}
+.stats .ico{width:16px}
+.stats div+div:before{margin-right:clamp(5px,3vw,20px)}
+.note{font-size:12px;padding:10px;gap:6px;margin:14px 0}
+.filters{gap:4px;margin-bottom:4px}
+#chips{gap:5px;width:100%}
+#chips button{padding:0 4px;font-size:clamp(12px,3.36vw,14px);gap:4px;flex:1 0 auto}
+#chips b{font-size:12px}
+#only{margin-left:auto;font-size:13px}
+#grid{gap:14px}
+.card{padding:20px}
+}
+@media(max-width:365px){
+.wrap{width:calc(100% - 24px)}
+.brand{gap:4px;font-size:11px}
+.word{font-size:16px}
+.brand svg{width:24px}
+.asof{font-size:10px;padding:6px}
+.card{padding:17px}
+.card h2{font-size:18px}
+.desc{font-size:13px}
+.asof .ico,.stats .ico{display:none}
+#chips{flex-wrap:wrap}
+.note{font-size:11px;padding:9px 6px;letter-spacing:-.06em}
+}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+dialog{border:0;padding:0;color:var(--ink);max-width:100%;max-height:100%;background:white;box-shadow:0 12px 70px #00183430;overscroll-behavior:contain}
+dialog::backdrop{background:#0e1e38a3}
+#sheet{margin:auto auto 0;width:min(100%,570px);border-radius:26px 26px 0 0;max-height:91vh;max-height:91dvh;overflow:hidden}
+#sheet[open]{display:flex;flex-direction:column;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.bar{padding:14px 12px 12px 22px;border-bottom:1px solid var(--line)}
+.bar .head{margin-right:auto;padding:0;gap:9px}
+.bar .day,.post .day{font-size:24px;height:38px}
+.green .bar .day,.green .post .day{font-size:18px}
+.scroll{overflow:auto;overscroll-behavior:contain;padding:0 22px 24px;color:#414e60;line-height:1.7}
+dialog h2{color:var(--ink);font-size:24px}
+.benefit{margin-top:17px;background:#f0f6ff;border-radius:17px;padding:17px;font-weight:600;font-size:13px}
+.value{display:block;font-size:23px;margin:3px 0 8px}
+.benefit p{font-weight:400;font-size:15px}
+h3{font-size:18px;color:var(--ink);margin:24px 0 8px}
+#progress{font-size:14px;color:var(--deep);margin-top:16px}
+.check{min-height:48px;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input{flex:none;width:21px;height:21px;accent-color:var(--deep);margin:0}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+ul{padding-left:20px}
+.warning{background:#fff4e5;color:#854400;padding:14px;border-radius:14px;font-size:14px;margin-top:20px}
+.action{padding:12px 20px calc(14px + var(--safe));border-top:1px solid var(--line)}
+#share{width:100%;height:54px;background:var(--deep);color:white;font-size:16px;font-weight:700;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+#preview{width:min(360px,calc(100% - 24px));max-height:calc(100dvh - 24px - var(--safe));border-radius:23px;padding:10px 20px 18px}
+#preview::backdrop{background:#0b1938bd}
+#preview>.row{margin:0 -10px 10px 0}
+#preview>p{font-size:11px;margin-top:13px;text-align:center;color:var(--muted)}
+.post{background:linear-gradient(150deg,white 15%,var(--wash));padding:6.5%;border-radius:17px;border:1px solid var(--line);border-top:6px solid var(--accent);aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;gap:8px;container-type:inline-size}
+.post .tags{margin:0 0 8px}
+.post .word{font-size:19px}
+.post h2{font-size:9cqw;line-height:1.26}
+.post .value{font-size:7.6cqw}
+.post p,.due,.sign{font-size:4.6cqw;color:#445266}
+.due{display:flex;align-items:center;gap:6px;font-weight:700}
+.due .ico{width:16px}
+.sign{border-top:1px solid #c5cfdd;text-align:center;padding-top:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,#sheet[open]{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap row">
+<div class="brand">
+<svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+<rect y="4" width="34" height="31" rx="9" fill="#3182f6"/>
+<path d="M10 3v6M24 3v6" stroke="#145cc9" stroke-width="5" stroke-linecap="round"/>
+<path d="m10 20 5 5 9-10" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+<strong class="word">MONEY <span>DUE</span></strong>머니듀
+</div>
+<div class="asof"><span id="calendar"></span>기준일 2026.12.29 (화)</div>
+</div>
+</header>
+<section class="hero">
+<div class="wrap">
+<svg class="art" viewBox="0 0 360 248" aria-hidden="true">
+<defs>
+<linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#91cbff"/><stop offset=".42" stop-color="#3a93ff"/><stop offset="1" stop-color="#165add"/></linearGradient>
+<linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#6db8ff"/><stop offset="1" stop-color="#104bca"/></linearGradient>
+<linearGradient id="page" x2=".4" y2="1"><stop stop-color="#e1ebff"/><stop offset=".2" stop-color="white"/><stop offset=".85" stop-color="#f3f7ff"/><stop offset="1" stop-color="#d6e5ff"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#9eb6df"/><stop offset=".33" stop-color="white"/><stop offset=".68" stop-color="#e6f2ff"/><stop offset="1" stop-color="#7f9cc5"/></linearGradient>
+<linearGradient id="gold" x2=".55" y2="1"><stop stop-color="#ffe890"/><stop offset=".45" stop-color="#ffcb43"/><stop offset="1" stop-color="#ff9f09"/></linearGradient>
+<linearGradient id="rim" x2=".1" y2="1"><stop stop-color="#ffba16"/><stop offset=".42" stop-color="#ffe38b"/><stop offset=".67" stop-color="#ffb21b"/><stop offset="1" stop-color="#f18306"/></linearGradient>
+<filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+<g id="loop">
+<ellipse cy="23" rx="12" ry="9" fill="#195bcb"/>
+<rect x="-8" y="-10" width="16" height="39" rx="8" fill="url(#metal)"/>
+<path d="M-4 1v17" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+</g>
+<g id="coin">
+<circle cx="8" cy="4" r="42" fill="url(#rim)"/>
+<circle r="42" fill="url(#gold)" stroke="#ffe89d" stroke-width="2"/>
+<circle r="34" fill="url(#gold)" stroke="#eb8d00" stroke-opacity=".65" stroke-width="2"/>
+<path d="M-19-14-10 16 0-10 10 16 19-14M-22-2H22" fill="none" stroke="#fff6c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path id="star" d="M0-15Q2-2 14 0Q2 2 0 15Q-2 2-14 0Q-2-2 0-15"/>
+</defs>
+<ellipse cx="196" cy="212" rx="119" ry="11" fill="#6098ea" opacity=".3" filter="url(#blur)"/>
+<g transform="translate(97 45) rotate(-8 95 85) skewX(-4)">
+<rect x="8" y="5" width="187" height="166" rx="24" fill="url(#edge)"/>
+<rect y="4" width="186" height="165" rx="22" fill="#8db6ff"/>
+<rect width="186" height="164" rx="22" fill="url(#page)"/>
+<path d="M0 52V22Q0 0 22 0H164Q186 0 186 22V52Z" fill="url(#blue)"/>
+<use href="#loop" x="43"/><use href="#loop" x="143"/>
+<path d="M53 79C80 61 110 83 84 102C113 115 87 148 55 132M113 88 129 77V135" stroke="url(#blue)" stroke-linejoin="round" stroke-linecap="round" stroke-width="15" fill="none"/>
+</g>
+<use href="#coin" transform="translate(274 174) rotate(16) scale(.96 1.06)"/>
+<use href="#coin" transform="translate(61 124) rotate(-28) scale(.48 .68)"/>
+<use href="#star" fill="#6dafff" x="72" y="56"/>
+<use href="#star" fill="#ffbc21" x="309" y="85"/>
+<use href="#star" fill="#99c7ff" transform="translate(49 187) scale(.6)"/>
+<circle cx="330" cy="122" r="5" fill="white"/>
+</svg>
+<h1>놓치면 손해 보는 돈, <span>마감으로 정리</span></h1>
+<p class="sub">전국 지원금부터 절세 혜택까지, 마감일 순으로 모았어요.</p>
+<div class="stats" id="stats" aria-live="polite"></div>
+</div>
+</section>
+<main class="wrap">
+<p class="note" id="note">데모용 예시 데이터입니다 · 신청 전 공식 공고를 확인하세요</p>
+<div class="filters">
+<div id="chips" role="group" aria-label="카테고리"></div>
+<button id="only" role="switch" aria-checked="false">관심 저장만 보기 <b id="count">0</b></button>
+</div>
+<div id="grid" aria-label="마감일 오름차순"></div>
+</main>
+<footer>MONEY DUE · 데모용 샘플이며 실제 신청·금액과 무관합니다.</footer>
+<dialog id="sheet" aria-labelledby="title"></dialog>
+<dialog id="preview" aria-label="인스타 카드뉴스 미리보기"></dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const paths={
+ calendar:"M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18",
+ clock:"M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 6.7V12l3.6 2.2",
+ save:"M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.8L5 21Z",
+ info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5M12 7.5v.1",
+ arrow:"m9 5 7 7-7 7",close:"m6 6 12 12M6 18 18 6",
+ insta:"M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.4 6.7v.3"
+};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="${paths[k]}"/></svg>`;
+const cats=["전체","청년·금융","육아·출산","세금·환급"];
+const base=Date.UTC(2026,11,29);
+const items=[
+["연금저축·IRP 세액공제 납입 마감",3,"2026-12-31","",
+"연금저축과 IRP를 합쳐 연 900만원까지 공제 대상","최대 148만 5천원",
+"연금저축 600만원과 IRP 300만원을 납입한 예시예요. 근로소득만 있다면 총급여 5,500만원 이하에서 최대 148만 5천원, 초과 시 최대 118만 8천원을 공제받을 수 있어요. 지방소득세 포함 기준이에요.",
+"본인 명의 연금저축 또는 IRP가 있다|총급여에 따른 공제율을 확인했다|올해 공제 한도가 남아 있다|장기간 유지할 여유 자금이 있다",
+"본인 인증 수단|연금계좌 번호와 올해 납입 내역",
+"가입한 은행·증권사·보험사에서 개인 부담금을 납입하고 올해 납입분으로 처리됐는지 확인하세요.",
+"내년에 처리된 납입액은 올해 공제에 쓸 수 없어요.",
+"일부 금융사는 IRP 납입을 오후 3~4시에 마감할 수 있어요. 실제 절세액은 낼 세금에 따라 달라져요."],
+["고향사랑기부금",3,"2026-12-31","",
+"10만원까지 전액 세액공제에 답례품까지","10만원 공제 + 답례품",
+"10만원 기부 시 지방소득세를 포함해 최대 100%를 공제받아요. 일반 기부의 경우 10만원 초과~20만원 이하는 40%, 20만원 초과분은 15%의 국세 공제율이 적용돼요.",
+"내 이름으로 기부한다|주민등록상 주소지 관할 외 지자체를 골랐다|올해 기부액과 공제받을 세금을 확인했다",
+"본인 인증 수단|결제 수단과 답례품 배송지",
+"고향사랑e음이나 농협 창구에서 지자체를 선택해 기부하세요. 답례품은 기부한 지자체의 상품 중에서 골라요.",
+"연말까지 결제하지 않으면 올해 기부 실적에 포함되지 않아요.",
+"결정세액이 부족하면 공제 효과가 줄어들어요. 답례품 구성은 지역마다 달라요."],
+["ISA 만기자금 연금계좌 이전",3,"2026-12-31","올해 납입 기준",
+"전환액의 10%만큼 세액공제 한도 확대","추가 한도 최대 300만원",
+"ISA 만기자금을 연금저축이나 IRP로 옮기면 전환액의 10%가 공제 대상에 더해져요. 3,000만원을 옮기면 추가 한도 300만원을 채워요.",
+"ISA 만기 또는 만기로 인정되는 해지에 해당한다|만기·해지일로부터 60일 이내다|전환받을 본인 명의 연금계좌가 있다",
+"ISA 만기·해지 확인 자료|연금계좌 정보와 전환 신청서",
+"금융사에 ISA 만기자금 전환을 신청한 뒤 연금계좌에서 전환 납입으로 처리됐는지 확인하세요.",
+"개인별 60일 기한이 지나면 추가 한도를 적용받기 어려워요.",
+"12월 31일은 올해 공제 기준일이에요. 300만원은 공제 대상 납입 한도이며 환급액은 공제율에 따라 달라요."],
+["주택청약종합저축·코스닥벤처펀드 소득공제",3,"2026-12-31","",
+"청약저축 연 300만원까지 납입액의 40% 공제","청약 소득공제 최대 120만원",
+"청약저축은 총급여 7,000만원 이하 무주택 세대주와 해당 배우자 등이 대상이에요. 코스닥벤처펀드는 적격 투자신탁 여부와 가입·보유 기간을 별도로 확인하세요.",
+"내 명의로 납입하거나 투자했다|청약이라면 총급여와 무주택 요건을 충족한다|펀드라면 공제 대상 상품과 보유 요건을 확인했다",
+"청약 납입증명서와 무주택확인서|펀드 투자확인서 등 해당 상품 증빙",
+"가입 은행 또는 펀드 판매사에서 공제 요건과 납입 반영일을 확인하고 홈택스 간소화 자료나 증빙을 회사에 제출하세요.",
+"연내 납입이 처리되지 않으면 올해 청약 공제액이 줄 수 있어요.",
+"120만원은 과세 대상 소득에서 빼는 금액이에요. 펀드는 원금 손실과 중도 환매 시 추징 위험이 있어요."],
+["2026년 귀속 연말정산 간소화 서비스 개통",3,"2027-01-15","개통일",
+"국민성장펀드 납입액 자료 새로 제공","공제자료 46종 조회",
+"국세청 홈택스에서 보험료, 의료비, 교육비 등 연말정산 자료를 한 번에 확인해요. 국민성장펀드 납입액도 이번에 추가돼요.",
+"2026년 근로소득이 있다|본인 인증 수단이 있다|필요한 부양가족 자료제공 동의를 확인했다",
+"간편인증 또는 인증서|근무 기간과 회사 제출 일정",
+"홈택스에서 연말정산 간소화를 열고 귀속연도와 해당 근무 월을 확인하세요. 항목별 내역을 검토한 뒤 회사 안내에 따라 제출하세요.",
+"확인이 늦으면 누락된 영수증을 모을 시간이 짧아져요.",
+"1월 15일부터 조회할 수 있어요. 회사별 제출 마감일과 각 항목의 공제 요건은 따로 확인하세요."],
+["간소화 일괄제공 자료제공 동의",3,"2027-01-19","",
+"동의하면 국세청이 회사로 자료를 보내요","공제액은 개인별 상이",
+"회사가 일괄제공을 신청한 경우 근로자가 자료 제공에 동의하면 간소화 자료가 회사로 전달돼요. 부양가족 자료는 해당 가족의 자료제공 동의도 확인하세요.",
+"회사가 일괄제공 서비스를 이용한다|회사 명단에 등록되어 있다|제공 대상 회사와 자료 범위를 확인했다",
+"홈택스 본인 인증 수단|회사명과 부양가족 동의 내역",
+"홈택스의 간소화자료 일괄제공 메뉴에서 회사를 선택하고 동의 여부를 확인하세요. 필요한 경우 부양가족 자료제공 동의도 진행하세요.",
+"회사에 간소화 자료를 직접 내려받아 제출해야 할 수 있어요.",
+"1월 19일은 근로자 동의 기한이에요. 기존 동의가 유지되는지 먼저 확인하세요."],
+["조회 안 되는 의료비 신고센터",3,"2027-01-17","신고 마감",
+"1월 15~17일, 간소화에서 빠진 의료비 신고","의료비에 따라 공제액 상이",
+"병원이나 약국에서 지출한 금액이 간소화에 빠졌다면 국세청에 신고해 자료 제출을 요청할 수 있어요.",
+"2026년에 의료비를 지출했다|간소화에서 누락 내역을 확인했다|의료기관과 지출 내역을 확인할 수 있다",
+"진료비·약제비 영수증|의료기관 이름과 사업자등록번호 등",
+"홈택스 연말정산 간소화에서 조회되지 않는 의료비 신고센터를 이용하세요. 이후 반영 여부를 다시 확인하세요.",
+"계속 조회되지 않으면 해당 기관에서 직접 영수증을 받아야 해요.",
+"실손보험금 등으로 보전받은 금액을 빼고 실제 부담한 의료비를 확인하세요."],
+["청년미래적금 3차 모집",1,"2027-03-31","1분기 예시",
+"월 50만원씩 3년 납입 시 정부 기여금 예시","기여금 최대 450만원",
+"개편안은 일반형 소득요건 폐지, 우대형 15%, 지방 중소기업 재직자 25% 기여금을 담고 있어요. 월 50만원을 36개월 납입하고 25%를 적용하면 기여금은 450만원이에요.",
+"가입 연령 기준을 확인했다|우대형의 근무지와 기업 요건을 확인했다|3년 동안 납입할 계획이 있다",
+"본인 인증 수단|해당 시 재직·소득·사업 증빙",
+"금융위원회와 서민금융진흥원의 3차 모집 공고를 확인한 뒤 취급 금융사 앱에서 유형을 선택해 신청하세요.",
+"해당 모집을 지나면 다음 접수까지 기다릴 수 있어요.",
+"신청 날짜는 미정이에요. 3월 31일은 1분기 표시용이며 최종 기여율과 자격은 공고에 따라 달라져요."],
+["2027년 1학기 국가장학금 1차 신청",1,"2027-01-07","18시 마감",
+"서류 제출·가구원 동의는 1월 14일 18시까지","지원구간별 등록금 차등 지원",
+"한국장학재단이 공지한 실제 1차 신청 기한은 2027년 1월 7일 18시예요. 학자금 지원구간과 성적 등에 따라 등록금을 지원해요. 국가근로장학금은 선발과 근로시간에 따라 지급돼요.",
+"신입생·재학생·편입생·재입학생·복학생 등에 해당한다|학적 및 성적 기준을 확인했다|가구원 동의와 서류 제출 대상을 확인했다",
+"본인 인증 수단과 본인 명의 계좌|학교 정보와 해당 시 가족관계 증빙",
+"한국장학재단 홈페이지나 앱에서 국가장학금을 신청하고 신청 완료 상태를 확인하세요. 국가근로장학금 희망자는 신청 항목과 대학 일정을 별도로 확인하세요.",
+"재학생은 1차 신청이 원칙이라 다음 차수의 구제 기회가 제한될 수 있어요.",
+"1차 신청은 2027년 1월 7일(목) 18시까지, 서류 제출과 가구원 동의는 2027년 1월 14일(목) 18시까지 완료하세요."],
+["부모급여 신청",2,"","출생 후 60일 이내",
+"출생일 포함 60일 내 신청하면 출생월부터 소급","만 0세 월 100만원",
+"만 0세는 월 100만원, 만 1세는 월 50만원을 기준으로 지원해요. 어린이집을 이용하면 보육료 바우처와 현금 차액으로 나뉠 수 있어요.",
+"아이가 생후 24개월 미만이다|아동의 보호자다|출생신고와 지급 계좌를 확인했다",
+"보호자 신분증과 계좌 정보|대리 신청 시 위임장 등 추가 서류",
+"부모는 복지로에서 신청하거나 읍·면·동 주민센터를 방문하세요. 출생신고와 함께 행복출산 원스톱서비스도 이용할 수 있어요.",
+"출생일 포함 60일을 넘기면 원칙적으로 신청한 달부터 받아요.",
+"실제 출생일을 첫날로 계산하세요. 보육 서비스 변경 시 급여 변경 신청을 확인하세요."],
+["육아휴직급여 신청",2,"","휴직 시작 1개월 후부터",
+"부모 각각 신청 가능, 7개월째부터 통상임금 80%","일반형 월 최대 250만원",
+"일반형 기준 첫 3개월은 통상임금 100%로 월 상한 250만원, 4~6개월은 100%로 상한 200만원, 7개월부터는 80%로 상한 160만원이에요.",
+"육아휴직 전 피보험 단위기간이 합산 180일 이상이다|해당 유형의 휴직 기간 요건을 충족한다|회사에서 육아휴직 확인서를 제출했는지 확인했다",
+"육아휴직급여 신청서와 육아휴직 확인서|통상임금 증빙과 지급 계좌",
+"휴직 시작일부터 1개월 내에 회사 확인서를 준비해 두세요. 휴직 시작 1개월 후부터 고용24 또는 관할 고용센터에 급여를 신청할 수 있어요.",
+"원칙적으로 휴직 종료 후 12개월이 지나면 신청이 어려워요.",
+"첫 달은 준비 기간이에요. 부모 함께 육아휴직제 등 특례는 급여 상한과 적용 요건이 달라요."],
+["2027년 3월 어린이집 입소 신청",2,"2027-02-28","1~2월 · 기관별 상이",
+"희망 어린이집 등록대기와 우선순위 확인","입소 순위별 배정",
+"3월 입소를 희망한다면 미리 등록대기를 신청하고 1~2월에 모집 인원과 증빙 일정을 확인하세요. 대기 등록은 연중 가능해요.",
+"아동 정보와 보호자 정보를 등록했다|입소 희망 월과 연령반을 확인했다|맞벌이 등 우선순위 자격을 확인했다",
+"보호자 인증 수단과 아동 정보|해당 시 우선순위 증빙서류",
+"아이사랑 또는 유보통합포털에서 어린이집을 찾아 등록대기를 신청하세요. 입소 연락을 받으면 기한 내에 증빙을 제출하세요.",
+"배정 연락이나 서류 제출 기한을 놓치면 3월 입소가 늦어질 수 있어요.",
+"2월 28일은 데모용 날짜예요. 어린이집별 모집 일정과 빈자리를 확인하세요."]
+].map(([title,cat,date,when,brief,amount,detail,checks,docs,how,miss,warn],i)=>{
+ const d=date?(Date.parse(date)-base)/86400000:Infinity;
+ const tone=!date?"green":d<=3?"red":d<=7?"amber":d<=30?"blue":"slate";
+ return {id:i+1,title,cat,date:date.replaceAll("-","."),when,brief,amount,detail,checks:checks.split("|"),docs:docs.split("|"),how,miss,warn,d,tone,day:date?"D-"+d:"상시",soon:[8,12].includes(i+1)};
+}).sort((a,b)=>a.d-b.d||a.id-b.id);
+const grid=$("#grid"), sheet=$("#sheet"), preview=$("#preview"), only=$("#only");
+const saved=new Set(),checked=new Set();
+let category=0, savedOnly=false, active;
+const key=id=>"md_saved_"+id;
+function restore(){
+ try{for(const {id} of items) localStorage.getItem(key(id))==="1"?saved.add(id):saved.delete(id)}catch{}
+}
+const tags=x=>`<div class="tags"><span class="cat c${x.cat}">${cats[x.cat]}</span><span class="state ${x.soon?"soon":""}">${x.soon?"공고 예정":"확정"}</span></div>`;
+const badge=x=>`<span class="day">${x.day}</span>`;
+const heading=x=>`<div class="head">${badge(x)}<div class="date">${x.date}${x.when?`<small>${x.when}</small>`:""}</div></div>`;
+const bookmark=x=>`<button class="icon save" data-id="${x.id}" aria-pressed="${saved.has(x.id)}" aria-label="${x.title} 저장">${icon("save")}</button>`;
+$("#calendar").innerHTML=icon("calendar");
+$("#note").insertAdjacentHTML("afterbegin",icon("info"));
+$("#chips").innerHTML=cats.map((c,i)=>`<button data-cat="${i}">${c} <b>${items.filter(x=>!i||x.cat===i).length}</b></button>`).join("");
+function render(){
+ $("#stats").innerHTML=`<div>${icon("calendar")}마감 <b>${items.length}</b>개</div><div class="hot">${icon("clock")}D-7 이내 <b>${items.filter(x=>x.d<=7).length}</b>개</div><div>${icon("save")}저장 <b>${saved.size}</b>개</div>`;
+ $("#count").textContent=saved.size;
+ only.setAttribute("aria-checked",savedOnly);
+ document.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.cat===category));
+ const list=items.filter(x=>(!category||x.cat===category)&&(!savedOnly||saved.has(x.id)));
+ grid.innerHTML=list.map(x=>`<article class="card ${x.tone}">
+ ${heading(x)}${tags(x)}<h2>${x.title}</h2><p class="desc">${x.brief}</p>
+ <div class="foot"><b>${x.amount}</b>${icon("arrow")}</div>
+ <button class="open" data-open="${x.id}" aria-label="${x.title} 상세 보기"></button>${bookmark(x)}</article>`).join("")||
+ `<div class="empty">${icon("save")}<h2>저장한 마감이 없어요</h2><p>관심 있는 카드의 북마크를 눌러 보세요.</p><button id="reset">전체 마감 보기</button></div>`;
+}
+function toggle(id,button){
+ const on=!saved.has(id);
+ on?saved.add(id):saved.delete(id);
+ try{on?localStorage.setItem(key(id),"1"):localStorage.removeItem(key(id))}catch{
+ $("#note").textContent="데모용 예시 데이터입니다 · 신청 전 공식 공고를 확인하세요 · 이 브라우저에서는 저장이 일시적으로만 유지돼요."
+ }
+ const inside=sheet.open;
+ render();
+ if(inside)button.setAttribute("aria-pressed",on);
+ else (grid.querySelector(`[data-id="${id}"]`)||only).focus({preventScroll:true});
+}
+const closeBtn=`<button aria-label="닫기" class="icon close" autofocus>${icon("close")}</button>`;
+function details(x){
+ active=x;
+ sheet.className=x.tone;
+ sheet.innerHTML=`<div class="bar">${heading(x)}${bookmark(x)}${closeBtn}</div>
+ <div class="scroll">
+ ${tags(x)}<h2 id="title">${x.title}</h2>
+ <div class="benefit">예상 혜택<strong class="value">${x.amount}</strong><p>${x.detail}</p></div>
+ <div class="row"><h3>자격 조건 체크</h3><b id="progress" aria-live="polite"></b></div>
+ ${x.checks.map((c,i)=>`<label class="check"><input type="checkbox" value="${x.id}-${i}" ${checked.has(x.id+"-"+i)?"checked":""}>${c}</label>`).join("")}
+ <p class="hint">스스로 확인하는 항목이에요. 최종 자격은 신청처에서 심사해요.</p>
+ <h3>준비물</h3><ul>${x.docs.map(d=>`<li>${d}</li>`).join("")}</ul>
+ <h3>신청 방법·신청처</h3><p>${x.how}</p>
+ <h3>놓치면</h3><p>${x.miss}</p>
+ <div class="warning"><b>주의</b> ${x.warn}</div>
+ <p class="hint">데모용 예시 데이터입니다 · 신청 전 공식 공고를 확인하세요</p>
+ </div>
+ <div class="action"><button id="share">${icon("insta")}인스타 카드뉴스 미리보기</button></div>`;
+ progress();
+ sheet.showModal();
+ $(".scroll").scrollTop=0;
+}
+function progress(){
+ $("#progress").textContent=sheet.querySelectorAll("input:checked").length+" / "+active.checks.length+"개 충족";
+}
+sheet.onchange=e=>{
+ const c=e.target;
+ c.checked?checked.add(c.value):checked.delete(c.value);
+ progress();
+};
+function showCard(x){
+ preview.className=x.tone;
+ preview.innerHTML=`<div class="row"><b>인스타 카드뉴스 미리보기</b>${closeBtn}</div>
+ <div class="post">
+ <div class="row"><strong class="word">MONEY <span>DUE</span></strong>${badge(x)}</div>
+ <div>${tags(x)}<h2>${x.title}</h2></div>
+ <div><b class="value">${x.amount}</b><p>${x.brief}</p></div>
+ <div class="due">${icon("calendar")}${[5,8,9,12].includes(x.id)||!x.date?"":"마감 "}${x.date} ${x.when}</div>
+ <div class="sign">@money.due · 저장하고 놓치지 마세요</div>
+ </div><p>데모용 예시 데이터입니다 · 신청 전 공식 공고를 확인하세요</p>`;
+ preview.showModal();
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");
+ if(!b)return;
+ const {cat,id,open}=b.dataset;
+ if(cat!==undefined){category=+cat;render()}
+ if(b===only){savedOnly=!savedOnly;render()}
+ if(b.id==="reset"){category=0;savedOnly=false;render();$("#chips button").focus()}
+ if(id)toggle(+id,b);
+ if(open)details(items.find(x=>x.id===+open));
+ if(b.id==="share")showCard(active);
+ if(b.classList.contains("close"))b.closest("dialog").close();
+});
+for(const dlg of [sheet,preview]){
+ dlg.onclick=e=>{
+ if(e.target!==dlg)return;
+ const r=dlg.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+ };
+}
+sheet.onclose=()=>{if(active)(grid.querySelector(`[data-open="${active.id}"]`)||only).focus({preventScroll:true})};
+window.addEventListener("storage",()=>{restore();render();if(sheet.open)sheet.querySelector(".save").setAttribute("aria-pressed",saved.has(active.id))});
+restore();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<title>예시 1 · 투명 비교 (산후조리원)</title>
+<style>
+:root{--ink:#1c1a17;--muted:#665f55;--paper:#f7f3ec;--card:#fffefa;--line:#e4ddd1;--gold:#b89b6a;--bronze:#80612e;--rose:#934732;--blush:#fbede6;--green:#3e6454;--mint:#eaf2ec;--roman:'Bodoni Moda',Georgia,serif;--book:'Noto Serif KR','Noto Serif CJK KR','AppleMyungjo','Batang',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 'Pretendard',system-ui,sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,select{cursor:pointer;min-height:44px;border:none;padding:0;background:none;touch-action:manipulation}
+button{transition:transform .16s,background .2s}
+button:active:not(:disabled){transform:scale(.96)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+svg{display:block}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.row,.between,.center{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.center{justify-content:center}
+.wrap{width:min(1100px,100% - 64px);margin:auto}
+.notice{min-height:34px;background:#282620;color:#fffbf1;font-size:12px;padding:6px 10px;text-align:center}
+.notice .ico{color:#e5c999;width:15px}
+nav{height:76px;border-bottom:1px solid #ded6c8}
+.brand{font:normal 26px var(--roman);letter-spacing:.075em;gap:12px}
+.brand svg{width:35px;color:#957342}
+.actions{gap:22px;font-size:14px;font-weight:550}
+.actions button[aria-pressed=true],.mark[aria-pressed=true]{color:var(--bronze)}
+[aria-pressed=true] .bookmark{fill:currentColor}
+#count{border-radius:14px;color:#684d27;background:#e9dfcc;font:600 13px/22px system-ui;min-width:22px}
+.divider{height:15px;width:1px;background:#d6ccbc}
+.hero{position:relative;isolation:isolate;padding:32px 0 30px;border-bottom:1px solid #ded6c8}
+.art{position:absolute;right:1%;bottom:0;width:46%;max-height:100%;z-index:-1}
+.label{color:var(--bronze);font:600 11px/1.5 system-ui;letter-spacing:.17em;gap:12px}
+.label:before{content:"";height:1px;width:32px;background:var(--gold)}
+h1{margin:13px 0 22px;font:600 clamp(32px,3.7vw,46px)/1.32 var(--book);letter-spacing:-.065em}
+h1 em{color:var(--bronze);font-style:normal}
+.stats{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}
+.stats div{display:flex;align-items:center;gap:10px}
+.stats dd{color:var(--ink)}
+.stats b{font:normal 25px var(--roman);letter-spacing:-.025em;margin-right:3px}
+.stats div+div:before{content:"";width:1px;height:17px;background:#d8cebf;margin-right:12px}
+.tools{margin:24px 0 20px}
+#regions{overflow-x:auto;scrollbar-width:none;padding:5px;margin:-5px}
+#regions::-webkit-scrollbar{display:none}
+#regions button{white-space:nowrap;min-width:74px;padding:0 21px;border-radius:30px;border:1px solid #dcd4c6;background:#fffcf7;font-size:14px;font-weight:550}
+#regions [aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.sorting{gap:16px;font-size:14px;flex:none}
+#total{color:var(--muted)}
+.sort{position:relative;gap:6px}
+select{appearance:none;padding:0 21px 0 25px;font-weight:550}
+.sort svg{position:absolute;pointer-events:none}
+.sort .down{right:0;width:16px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--card);border-radius:20px;border:1px solid var(--line);padding:23px;box-shadow:0 5px 16px #654a2107;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:has(.open:active){transform:scale(.98);background:#fffbf4}
+.card:has(:focus-visible){outline:2px solid var(--bronze);outline-offset:3px}
+@media(hover:hover){
+.card:hover{box-shadow:0 8px 24px #654a2114;border-color:#cdbb9c;transform:translateY(-3px)}
+.actions button:hover,.mark:hover,.open:hover{color:var(--bronze)}
+#regions button:hover{border-color:var(--bronze)}
+}
+.tag,.badge{padding:5px 10px;border-radius:8px;font-size:12px;line-height:1.5;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tag{background:#f4eddf;color:#735528;border-radius:20px}
+.tag .ico{width:14px;height:14px}
+.r2,.included{background:var(--mint);color:var(--green)}
+.r3{background:#f2ecf5;color:#72557b}
+.mark,.close{width:44px;border-radius:50%;color:#62594e}
+.mark{position:absolute;top:13px;right:12px;z-index:1}
+.mark .ico{width:21px;height:21px}
+.card h2{font:700 23px/1.42 var(--book);letter-spacing:-.05em;margin:13px 0 4px}
+.small,.feature,.notes{font-size:13px;color:var(--muted)}
+.feature{font-size:14px}
+.cost{margin:21px 0 12px}
+.price{font:normal 35px/1.2 var(--roman);letter-spacing:-.035em;white-space:nowrap}
+.price span{font:600 16px system-ui;letter-spacing:-.04em;margin-left:4px}
+.price i{font:normal .72em var(--roman);color:#796341;margin:0 .1em}
+.cost .between{align-items:center;flex-wrap:wrap;margin-top:2px}
+.paid,.warn{color:var(--rose);background:var(--blush)}
+.unknown{color:#74541b;background:#f8efd8}
+.gauge{font-size:13px;gap:12px}
+.gauge strong{color:var(--bronze);font-size:14px}
+.track{flex:1;background:#eee8de;height:6px;border-radius:8px}
+.track span{display:block;border-radius:inherit;background:var(--gold);height:100%}
+.notes{border-top:1px solid var(--line);margin-top:18px;padding-top:15px;color:#49443d}
+.notes p+p{margin-top:7px}
+.notes svg,.detail svg{color:#876a3e}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.tags span{border-radius:6px;padding:4px 8px;font-size:12px}
+.good{background:#f4f2ed;color:#554f46}
+.bottom{margin:13px 0 -10px;font-size:13px}
+.rating{gap:5px}
+.rating svg{fill:#ac823e;stroke:none;width:16px}
+.rating b{font-size:15px}
+.open{color:var(--bronze);font-weight:600}
+.open:after{content:"";position:absolute;inset:0;border-radius:20px}
+.open:active:not(:disabled){transform:none}
+.empty{grid-column:1/-1;text-align:center;padding:64px 0}
+.empty button{margin-top:20px}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:50px;padding:32px 18px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+footer b{font:17px var(--roman);letter-spacing:.1em;display:block;margin-bottom:8px}
+html.lock{overflow:hidden}
+.lock body{position:fixed;width:100%}
+dialog{padding:0;border:0;border-radius:24px 24px 0 0;width:min(640px,100%);max-width:none;max-height:92vh;max-height:92dvh;margin:auto auto 0;color:inherit;background:var(--card);box-shadow:0 -12px 60px #24170822;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise .28s ease-out}
+dialog::backdrop{background:#1c1a1780;backdrop-filter:blur(3px)}
+@keyframes rise{from{transform:translateY(100%)}}
+.bar{padding:10px 18px 10px 26px;border-bottom:1px solid var(--line)}
+.bar:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:3px;background:var(--line)}
+.bar h2{font:700 21px var(--book);letter-spacing:-.05em}
+.close{background:#f5f1e9;flex:none}
+#content{padding:22px 26px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+#content section,form{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+#content h3{font-size:18px;margin:0 0 12px;letter-spacing:-.045em}
+#content .price{margin-top:3px}
+.jump{padding:0 14px;background:#f5efdf;color:#735324;font-size:14px;font-weight:650;border-radius:12px}
+.item{padding:13px 0;border-bottom:1px solid #efebe5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.item .badge{white-space:normal;flex:none}
+.box{padding:16px;background:#f7f3ec;border-radius:14px;margin-top:14px;font-size:14px}
+.box p{margin-top:6px}
+.detail{display:grid;grid-template-columns:100px 1fr;gap:9px;font-size:14px}
+.detail dt{color:var(--muted)}
+#content .tags{margin:8px 0 14px}
+#content .tags span{font-size:14px;padding:6px 10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px;font-size:14px}
+input:not([type=checkbox]){width:100%;min-width:0;padding:0 12px;border:1px solid #c5bbaa;border-radius:10px;background:white;height:48px;font-size:16px;margin-top:6px}
+.fields label{min-width:0}
+input::placeholder{color:#726a5f;font-size:14px}
+.check{min-height:44px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--ink);margin:0}
+.primary{width:100%;min-height:52px;margin-top:16px;border-radius:13px;font-weight:600}
+.primary:disabled{background:#e9e5de;color:#655e55;cursor:default}
+.success{text-align:center;padding:32px 0 12px}
+.success svg{color:var(--green);width:50px;height:50px;margin:0 auto 18px}
+.success b{display:block;font:26px var(--roman);letter-spacing:.04em;margin:6px auto}
+.guide dt{font-weight:700;margin-bottom:6px}
+.guide dd{color:var(--muted);font-size:14px}
+.guide dd+dt{margin-top:18px}
+@media(max-width:1070px){
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wrap{width:min(920px,100% - 48px)}
+.art{width:44%;right:-1%}
+.stats{gap:15px}
+.stats div+div:before{margin-right:5px}
+}
+@media(max-width:800px){
+.tools{align-items:stretch;flex-direction:column;margin:18px 0 6px}
+.sorting{justify-content:space-between}
+.sorting .divider{display:none}
+.hero{padding:25px 0}
+.stats{gap:12px}
+.stats div{gap:5px}
+.stats b{font-size:22px}
+.art{width:42%;bottom:14%}
+.card{padding:19px}
+.price{font-size:31px}
+#grid{gap:14px}
+}
+@media(max-width:685px){
+.wrap{width:calc(100% - 36px)}
+nav{height:62px}
+.brand{font-size:20px;gap:7px;letter-spacing:.04em}
+.brand svg{width:27px}
+.actions{gap:3px}
+.actions button{min-width:44px;justify-content:center;gap:4px}
+.actions .divider,.actions .txt{display:none}
+.actions .ico{width:20px;height:20px}
+.notice{font-size:11px;gap:5px;min-height:31px}
+.label{font-size:9px;letter-spacing:.12em;gap:7px}
+.label:before{width:18px}
+h1{font-size:clamp(24px,7.08vw,34px);line-height:1.37;margin:12px 0 24px}
+h1 em{display:block}
+.art{width:57%;max-width:315px;right:-4%;bottom:32%}
+.stats{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0;text-align:center;font-size:12px}
+.stats div{position:relative;display:block}
+.stats div+div:before{position:absolute;left:0;top:8px;height:32px}
+.stats b{font-size:24px}
+.hero{padding:23px 0 18px}
+#grid{grid-template-columns:1fr}
+#regions{gap:6px;margin-inline:-18px;padding-inline:18px}
+#regions button{min-width:60px;font-size:13px;padding:0 15px}
+.sorting{font-size:13px}
+.card{padding:21px}
+.card h2{font-size:22px}
+.price{font-size:34px}
+.bar{padding:12px 12px 8px 19px}
+#content{padding:20px 19px calc(24px + env(safe-area-inset-bottom))}
+.fields{grid-template-columns:1fr}
+.item{font-size:14px}
+.item .badge{padding:5px 7px}
+}
+@media(max-width:370px){
+.art{width:54%;bottom:36%}
+.brand{font-size:18px}
+.card{padding:16px}
+.price{font-size:29px}
+.jump{font-size:13px;padding:0 9px}
+.badge{padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){*,dialog[open]{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<path id="info" d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7v.5"/>
+<path id="book" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/>
+<path id="bookmark" d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4.6z"/>
+<path id="sort" d="M4 5h10M4 11h7M4 17h4M17 4v16m-4-4 4 4 4-4"/>
+<path id="down" d="m6 9 6 6 6-6"/>
+<path id="pin" d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0"/>
+<path id="car" d="M3 10l2-5q.5-1 2-1h10q1.5 0 2 1l2 5M3 10h18l1 2v6H2v-6zM4 18v2h2v-2m12 0v2h2v-2M5 14h2m10 0h2"/>
+<path id="baby" d="M3.5 10C6 1 18 1 20.5 10c3 .5 3 5 0 5-2.5 8-14.5 8-17 0-3-.5-3-4.5 0-5M9 12v.5m6-.5v.5M10 16q2 1.6 4 0M13 3.6q-5 3-1 4.4 2 .3 2-1.5"/>
+<path id="star" d="m12 1 3.25 6.8 7.6 1.1-5.5 5.35 1.3 7.55L12 18.25 5.35 21.8l1.3-7.55-5.5-5.35 7.6-1.1z"/>
+<path id="arrow" d="M3 12h17m-6-6 6 6-6 6"/>
+<path id="x" d="m5 5 14 14M5 19 19 5"/>
+<path id="done" d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7"/>
+</defs>
+</svg>
+<header>
+<div class="notice center"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#info"/></svg>데모용 예시 데이터입니다 · 실제 금액은 상담 시 확인</div>
+<nav class="wrap between" aria-label="클리어 인덱스">
+<div class="brand row">
+<svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+<path d="M20 36C2 30 10 14 20 3c10 11 18 27 0 33ZM20 36C5 36 1 24 2 13c10 3 19 10 18 23Zm0 0c15 0 19-12 18-23-10 3-19 10-18 23Z"/>
+<circle cx="20" cy="16" r="2.6" fill="currentColor" stroke="none"/>
+</svg>CLEAR INDEX
+</div>
+<div class="actions row">
+<button id="guide" class="row" aria-label="비교 기준" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#book"/></svg><span class="txt">비교 기준</span></button>
+<span class="divider"></span>
+<button id="saved" class="row" aria-label="저장한 곳" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico bookmark" aria-hidden="true"><use href="#bookmark"/></svg><span class="txt">저장한 곳</span><span id="count">0</span></button>
+</div>
+</nav>
+<div class="wrap hero">
+<svg class="art" viewBox="0 0 460 260" fill="none" stroke="#926c46" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x2=".25" y2="1"><stop stop-color="#edd8b9"/><stop offset="1" stop-color="#f7eddf"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="soft"><rect width="460" height="260" fill="url(#fade)" stroke="none"/></mask>
+<path id="leaf" d="M0 0Q-16-21 4-46Q14-15 0 0Z" fill="#e9dcc0" stroke="none"/>
+<g id="sprig" stroke="#ab8d52" stroke-width="1.1">
+<path d="M0 0Q5-53 51-122M4-24l-14-26m21 2 27-16m-13-16-6-25m21 2 24-15"/>
+<use href="#leaf" transform="translate(-8 -45) rotate(-40)"/>
+<use href="#leaf" transform="translate(19 -98) rotate(-8) scale(.85)"/>
+<use href="#leaf" transform="translate(32 -60) rotate(62)"/>
+<use href="#leaf" transform="translate(59 -115) rotate(50) scale(.8)"/>
+<use href="#leaf" transform="translate(46 -114) rotate(15)"/>
+<path d="m-9-47-16-22m44-33-1-19M61-116l16-17M35-62l25-13M49-119l7-25"/>
+</g>
+<path id="glint" fill="#b89b6a" stroke="none" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12"/>
+</defs>
+<g mask="url(#soft)">
+<circle cx="223" cy="143" r="116" fill="url(#sun)" stroke="none"/>
+<path d="M100 170A127 127 0 0 1 240 17M305 42A126 126 0 0 1 349 170" stroke="#cfb88f" stroke-width=".9"/>
+<use href="#sprig" transform="translate(324 252) rotate(5) scale(1.12)"/>
+<use href="#sprig" transform="translate(116 256) scale(-.83 .83) rotate(7)"/>
+<use href="#glint" x="128" y="58"/><use href="#glint" transform="translate(105 84) scale(.55)"/><use href="#glint" transform="translate(356 74) scale(.8)"/>
+<path fill="#efe1cb" d="M267 56c10-45 70-38 69-5 18 10 12 48-27 46"/>
+<path d="M298 28c35-11 58 23 25 49m-18-43c-14 5-18 13-19 24m14-13c22-16 50 17 22 38m-4-47q26 6 13 24" stroke-width=".9"/>
+<path fill="#fff8ee" d="M347 264q-1-91-43-105-26-10-16-59l-99-22q-4 18 6 36c4 9-4 18-4 22-1 4 6 3 12 1 6 2 4 8 10 5-1 6 6 2 10 8 6 11 15 12 30-17"/>
+<path d="M238 131q-3 12-11 12m-19-19q-3 2-6 2m5 13q4 0 7 5m-7-45q1-10 12-15" stroke-width="1.1"/>
+<path d="M210 116q12-5 12-18-4 12-12 18" fill="#906741"/>
+<path d="M212 115q-1 3-4 4m9-8q0 3-3 5m6-9-1 4" stroke-width="1.1"/>
+<path fill="#f1e5d2" d="M188 101C165 56 213 13 266 30c59 18 65 75 22 104-24-25-18-44-23-53-23 15-65-27-77 20Z"/>
+<path d="M195 61c26-34 62 9 96-5m-99 26c10-39 57-5 89-14m-60-31c34-8 56 22 84 12m-117 67c-24-38 2-87 48-88m37 53c12-1 20-5 25-11m-25 21q16 3 29-12m-22 25q17 3 28-17m-22 31 12-9" stroke-width="1"/>
+<path d="M256 89c1-21 23-21 16 4-2 7-7 9-10 8m1-14q7-11 5 0" fill="#fff8ee"/>
+<circle cx="267" cy="100" r="3" fill="#e2c593"/>
+<path d="M285 119c-7 35-24 45-44 63m55-27q-14 33-54 51m45-60q-6 19-33 38M313 93c-12 25-23 33-11 51m-18 29q45-5 51 54"/>
+<path fill="#fffaf1" d="M136 214c-48-29-23-98 26-93 22 0 27 19 32 27 3 4 12 2 11 8l-3 6q8 1 5 6 6 1 3 6c0 6 12 6 6 15l-6 7 29 5"/>
+<path d="M126 181c-4-32 24-46 42-44m-55 35c-3-21 16-48 47-44m-39 22q13-39 46-34m-9 63c-16-15-19 12-2 12m-6-10 5 4m9-37q5-3 11-1m23 12h-2m7 8 5 1" stroke-width="1.1"/>
+<path d="M169 157q5 7 13 1-7 9-13-1Z" fill="#956b3d"/>
+<path fill="#f9efdf" d="M83 265c12-63 38-74 79-64 38 10 47 34 85 52-11-21-23-40-48-49 43-23 84 2 110 61"/>
+<path d="M94 250c11-48 60-54 94-18m-48-18q37 9 61 39m11-45q27-8 45 1m10 31q-14-15-23-16m38-4q30-18 29-35m-19 50q35-8 30-33"/>
+</g>
+</svg>
+<div class="label row">POSTPARTUM CARE GUIDE · 수도권</div>
+<h1>산후조리원,<br><em>숨은 추가금 없이</em> 비교하세요</h1>
+<dl class="stats" aria-label="수도권 전체 요약">
+<div><dt>등록</dt><dd><b id="size"></b>곳</dd></div>
+<div><dt>평균 기본가</dt><dd><b id="average"></b>만원</dd></div>
+<div><dt>평균 투명도</dt><dd><b id="score"></b>점</dd></div>
+</dl>
+</div>
+</header>
+<main class="wrap">
+<div class="tools between">
+<div id="regions" class="row" role="group" aria-label="수도권 지역 필터"></div>
+<div class="sorting row">
+<span id="total" role="status"></span><span class="divider"></span>
+<label class="sort row">
+<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#sort"/></svg>
+<select id="order" aria-label="정렬 기준"><option>가격 투명도순</option><option>리뷰 많은순</option><option>낮은 가격순</option></select>
+<svg viewBox="0 0 24 24" class="ico down" aria-hidden="true"><use href="#down"/></svg>
+</label>
+</div>
+</div>
+<div id="grid" aria-label="산후조리원 목록"></div>
+</main>
+<footer><b>CLEAR INDEX</b>CLEAR INDEX는 데모용 샘플이며 실제 업체·가격과 무관합니다.</footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="bar between"><h2 id="title"></h2><button class="close center" aria-label="닫기" autofocus><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
+<div id="content"></div>
+</dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const regions=['전체','강남·서초','동탄·수원','분당·판교'];
+// 금액은 만원 단위. 0은 포함, null은 확인 필요. 주차비는 1박 요금과 연동.
+const centers=[
+ ['에테르 산후조리원',1,'모든 객실에서 정원이 보이는 조용한 공간',480,620,96,[0,0,0,15,2,0,0],'24시간',0,2,'하루 2회 · 각 1시간',true,'개인 수유실','정원뷰 친절함 수유지도','예약대기',4.9,186],
+ ['루아르 케어',2,'보호자와 함께 머물기 좋은 넓은 객실',340,460,94,[0,0,5,10,0,0,4],'24시간',0,3,'자율 이용',true,'개인 수유실 2곳','넓은방 식사 청결','복도소음',4.8,254],
+ ['메종 벨라',3,'일대일 수유 코칭과 소규모 신생아실',410,550,92,[0,0,0,12,1.5,7,0],'4시간',1,2,'오전·오후 각 1시간',true,'독립 수유실','수유코칭 청결 응대','유료주차',4.9,142],
+ ['아망떼 케어',1,'객실에서 받는 산후 마사지와 맞춤 식단',520,680,90,[0,0,8,18,2.5,0,null],'6시간',2,2,'하루 3회 · 각 1시간',true,'객실별 수유 공간','마사지 식단 방음','주차비',4.7,193],
+ ['소르베 산후조리원',2,'자율 모자동실과 가족 중심의 돌봄 교육',280,390,82,[9,0,0,8,1.2,null,3],'3시간',0.8,4,'24시간 자율 이용',false,'공용 수유실','육아교육 채광 가성비','방음 주차',4.6,317],
+ ['클레르 하우스',3,'채광 좋은 남향 객실과 개별 수유 공간',380,520,88,[0,3,0,10,1.8,6,null],'24시간',0,3,'하루 2회 · 각 2시간',true,'개인 수유실','햇살 침구 식사','엘리베이터',4.8,115],
+ ['버니쉬 케어',1,'소수 정원으로 운영하는 도심형 조리원',450,590,76,[12,4,null,14,2,8,null],null,null,2,'예약제 · 하루 2회',true,'예약제 수유실','소수정원 조용함 침구','주차불가 비용',4.7,89],
+ ['오브제 산후조리원',2,'보호자 목욕 실습과 퇴실 전 돌봄 수업',320,430,86,[0,0,4,9,1.5,null,4],'5시간',1,3,'하루 2시간 · 시간 선택',true,'공용 수유실 2곳','목욕교육 응대 간식','방크기',4.8,228],
+ ['리브레 케어',3,'산책 테라스와 예약제 휴식 프로그램',370,490,80,[8,0,null,11,1.6,5,null],'2시간',1.5,3,'주간 자율 이용',false,'개인 수유실','테라스 마사지 청결','주차비 대기',4.5,168],
+ ['누벨 산후조리원',1,'독립형 객실과 보호자 전용 라운지',550,720,84,[0,5,0,20,3,null,6],'3시간',null,2,'하루 2회 · 각 90분',true,'개인 수유실 3곳','라운지 식사 방음','추가금',4.7,106]
+].map(([name,region,feature,low,high,score,fees,free,night,ratio,room,nurse,feeding,good,warn,rating,reviews],id)=>{
+ const items=[
+  ['산모 마사지','산후 관리 1회'],
+  ['모유수유 클리닉','개별 상담 1회'],
+  ['주말·공휴일 입실','해당 날짜에 입실 시 1회'],
+  ['특실 차액','일반실 대비 1박 기준'],
+  ['남편 동반 식사','보호자 1인 1식'],
+  ['산모 수액·한약','선택 항목 중 1종 1회'],
+  ['신생아 추가 검사','선택 검사 1종']
+ ].map(([label,memo],i)=>[label,memo,fees[i]]);
+ if(free)items.push(['주차비','등록 차량 1대 1박',night]);
+ return {id,name,region,feature,low,high,score,items,free,night,ratio,room,nurse,feeding,good,warn,rating,reviews};
+});
+const icon=id=>`<svg class="ico ${id}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`;
+const money=v=>v===null?'확인 필요':v===0?'무료':Math.round(v*10000).toLocaleString('ko-KR')+'원';
+const price=c=>`<div class="price">${c.low}<i>~</i>${c.high}<span>만원</span></div>`;
+const tag=c=>`<span class="tag r${c.region}">${icon('pin')}${regions[c.region]}</span>`;
+const stars=c=>`<div class="rating row">${icon('star')}<b>${c.rating}</b><span class="small">리뷰 ${c.reviews}개</span></div>`;
+const tags=(str,cls)=>str.split(' ').map(t=>`<span class="${cls}">#${t}</span>`).join('');
+const parking=c=>c.free?`${c.free} 무료 · 1박 ${money(c.night)}`:'주차 불가';
+const nurse=c=>c.nurse?'야간 간호사 상주':'야간 간호사 비상주';
+const mean=f=>centers.reduce((s,c)=>s+f(c),0)/centers.length;
+$('#size').textContent=centers.length;
+$('#average').textContent=Math.round(mean(c=>(c.low+c.high)/2));
+$('#score').textContent=mean(c=>c.score).toFixed(1);
+const saved=new Set(), grid=$('#grid'), order=$('#order');
+let current=0,onlySaved=false;
+const sorts=[(a,b)=>b.score-a.score,(a,b)=>b.reviews-a.reviews,(a,b)=>a.low-b.low];
+function card(c){
+ const n=c.items.filter(item=>item[2]!==0).length;
+ return `<article class="card" data-id="${c.id}">
+ ${tag(c)}
+ <button class="mark center" aria-pressed="${saved.has(c.id)}" aria-label="${c.name} 저장">${icon('bookmark')}</button>
+ <h2>${c.name}</h2><p class="feature">${c.feature}</p>
+ <div class="cost"><div class="small">2주 기본가</div>
+ <div class="between">${price(c)}<span class="badge paid">숨은 비용 ${n}건</span></div></div>
+ <div class="gauge row">가격 투명도<div class="track"><span style="width:${c.score}%"></span></div><strong>${c.score}점</strong></div>
+ <div class="notes">
+ <p class="row">${icon('car')}주차 ${c.night===0?'1대 무료 · 24시간':c.free?parking(c):'불가'}</p>
+ <p class="row">${icon('baby')}신생아실 1:${c.ratio} · ${nurse(c)}</p>
+ </div>
+ <div class="tags">${tags(c.good,'good')}${tags(c.warn,'warn')}</div>
+ <div class="bottom between">${stars(c)}
+ <button class="open row" aria-label="${c.name} 상세 보기" aria-haspopup="dialog">상세 보기 ${icon('arrow')}</button></div>
+ </article>`;
+}
+function render(){
+ const list=centers.filter(c=>(!current||c.region===current)&&(!onlySaved||saved.has(c.id))).sort(sorts[order.selectedIndex]);
+ $('#regions').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
+ $('#saved').setAttribute('aria-pressed',onlySaved);
+ $('#count').textContent=saved.size;
+ $('#total').textContent=(onlySaved?'저장한 곳 ':'총 ')+list.length+'곳';
+ grid.innerHTML=list.map(card).join('')||`<div class="empty"><p>이 목록에 저장한 조리원이 없습니다.</p><button class="tag">전체 목록 보기</button></div>`;
+}
+$('#regions').innerHTML=regions.map((r,i)=>`<button data-region="${i}">${r}</button>`).join('');
+$('#regions').onclick=e=>{
+ if(!e.target.matches('button'))return;
+ current=Number(e.target.dataset.region);
+ render();
+};
+order.onchange=render;
+$('#saved').onclick=()=>{onlySaved=!onlySaved;current=0;render()};
+grid.onclick=e=>{
+ const el=e.target.closest('.card');
+ if(!el){if(e.target.closest('button')){current=0;onlySaved=false;render()}return}
+ const c=centers[el.dataset.id],mark=e.target.closest('.mark');
+ if(!mark){showDetails(c);return}
+ if(saved.has(c.id))saved.delete(c.id);else saved.add(c.id);
+ mark.setAttribute('aria-pressed',saved.has(c.id));
+ $('#count').textContent=saved.size;
+ if(onlySaved)render();
+};
+render();
+const sheet=$('#sheet'),content=$('#content');
+let scrollTopBefore=0,previousFocus;
+function showSheet(title,html){
+ previousFocus=document.activeElement;
+ scrollTopBefore=window.scrollY;
+ document.body.style.top=-scrollTopBefore+'px';
+ document.documentElement.classList.add('lock');
+ $('#title').textContent=title;
+ content.innerHTML=html;
+ sheet.showModal();
+ content.scrollTop=0;
+}
+$('.close').onclick=()=>sheet.close();
+sheet.onclick=e=>{
+ if(e.target!==sheet)return;
+ const box=sheet.getBoundingClientRect();
+ if(e.clientY<box.top||e.clientX<box.left||e.clientX>box.right)sheet.close();
+};
+sheet.onclose=()=>{
+ content.replaceChildren();
+ document.documentElement.classList.remove('lock');
+ document.body.style.top='';
+ window.scrollTo(0,scrollTopBefore);
+ previousFocus?.focus({preventScroll:true});
+};
+$('#guide').onclick=()=>showSheet('비교 기준',`
+<dl class="guide">
+<dt>2주 기본가</dt><dd>14일 기준 객실 가격 범위입니다. 전체 평균은 각 조리원 가격 범위의 중간값을 더해 등록 수로 나눈 뒤 만원 단위로 반올림했습니다. 낮은 가격순은 최저가를 기준으로 합니다.</dd>
+<dt>가격 투명도</dt><dd>가격과 포함 내역이 얼마나 구체적으로 공개됐는지 나타내는 100점 만점의 예시 점수입니다. 전체 평균은 등록된 10곳을 기준으로 합니다.</dd>
+<dt>숨은 비용</dt><dd>별도 유료와 확인 필요 항목을 합친 건수입니다. 선택한 서비스와 이용 횟수에 따라 실제 부담액은 달라집니다.</dd>
+<dt>신생아실 비율</dt><dd>1:2는 돌봄 인력 1명당 신생아 2명을 뜻합니다.</dd>
+<dt>후기와 저장</dt><dd>평점, 리뷰 수, 긍정·주의 키워드는 모두 가상입니다. 북마크는 이 페이지를 새로 열면 초기화됩니다.</dd>
+</dl>`);
+function fee([label,memo,v]){
+ const [cls,status]=v===null?['unknown','확인 필요']:v===0?['included','포함']:['paid','별도 유료 · '+money(v)];
+ return `<div class="item"><div><b>${label}</b><small>${memo}</small></div><span class="badge ${cls}">${status}</span></div>`;
+}
+function showDetails(c){
+ const sum=c.items.reduce((s,item)=>s+(item[2]||0),0);
+ showSheet(c.name,`
+ <div class="between">${tag(c)}${stars(c)}</div>
+ <div class="between cost"><div><p class="small">2주 기본가</p>${price(c)}</div><button class="jump row">무료 상담 ${icon('down')}</button></div>
+ <section><h3>숨은 추가금 체크리스트</h3>
+ ${c.items.map(fee).join('')}
+ <div class="box"><div class="between">별도 항목 합계 <b>${money(sum)}</b></div>
+ <p class="small">유료 항목을 표시된 단위로 한 번씩 이용할 때의 참고 금액입니다. 기본가와 확인 필요 항목은 제외했습니다.</p></div>
+ </section>
+ <section><h3>주차 · 신생아실 케어</h3>
+ <dl class="detail">
+ <dt class="row">${icon('car')}주차</dt><dd>${c.free?'1대 가능 · '+parking(c):'주차 불가 · 무료 시간 및 1박 요금 없음'}</dd>
+ <dt class="row">${icon('baby')}신생아실</dt><dd>돌봄 인력 1명당 신생아 ${c.ratio}명</dd>
+ <dt>모자동실</dt><dd>${c.room}</dd><dt>야간 근무</dt><dd>${nurse(c)}</dd>
+ <dt>수유실</dt><dd>${c.feeding}</dd></dl></section>
+ <section><h3>후기 키워드</h3>
+ <p class="small">긍정</p><div class="tags">${tags(c.good,'included')}</div>
+ <p class="small">주의</p><div class="tags">${tags(c.warn,'warn')}</div></section>
+ <form autocomplete="off">
+ <h3>무료 상담 요청</h3>
+ <p class="small">가명과 예시 연락처만 입력해 주세요. 데모에서는 입력한 정보를 저장하거나 전송하지 않습니다.</p>
+ <div class="fields">
+ <label>이름 (가명 가능)<input id="alias" placeholder="가명 입력" maxlength="24" required></label>
+ <label>연락처<input id="contact" type="tel" inputmode="text" placeholder="예) 테스트" maxlength="40" required></label>
+ </div>
+ <label class="check row"><input type="checkbox" required>개인정보 수집·이용 동의 (필수)</label>
+ <label class="check row"><input type="checkbox" required>제3자(${c.name}) 상담 목적 정보 제공 동의 (필수)</label>
+ <button class="primary" type="submit" disabled>상담 요청 보내기(데모)</button>
+ </form>`);
+ const form=content.querySelector('form'),submit=form.querySelector('button');
+ $('.jump').onclick=()=>form.scrollIntoView({block:'start'});
+ const valid=()=>$('#alias').value.trim()&&$('#contact').value.trim()&&form.checkValidity();
+ form.oninput=form.onchange=()=>{submit.disabled=!valid()};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!valid())return;
+  const ref='CI-'+Date.now().toString(36).slice(-7).toUpperCase();
+  form.reset();
+  content.innerHTML=`<div class="success" role="status">${icon('done')}
+  <h3>데모 접수가 완료되었습니다</h3>
+  <p>${c.name}</p>
+  <div class="box">접수 번호<b>${ref}</b></div>
+  <p class="small" style="margin-top:16px">실제로 전송된 정보는 없으며 상담 연락이 오지 않습니다.</p>
+  <button class="primary">목록으로 돌아가기</button></div>`;
+  content.scrollTop=0;
+  $('.success button').onclick=()=>sheet.close();
+  $('.success button').focus({preventScroll:true});
+ };
+}
+</script>
+</body>
+</html>
